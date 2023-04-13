@@ -17,3 +17,25 @@ mysql-serverイメージだとエラーになることがあるため、docker-c
 1. DockerFileの作成
 1. python-pipとpandas_datareaderをインストールするコマンドを記述
 1. containerの再作成
+
+- DockerFileの作成
+```
+sail artisan sail:publish
+```
+
+- python-pipとpandas_datareaderをインストールするコマンドを記述
+dockerディレクトリが作成され、sailのバージョンごとにディレクトリが作成されるため、該当バージョンのDockerFileに以下を記載
+```
+RUN apt-get update
+RUN apt-get -y upgrade
+RUN apt-get install sudo
+RUN sudo apt-get -y install python-pip
+RUN sudo apt-get -y install python3-pip
+RUN pip install pandas_datareader
+```
+
+- containerの再作成
+すでにcontainerを作成してしまっていた場合、以下コマンドでコンテナ再作成する
+```
+vendor/bin/sail build --no-cache 
+```

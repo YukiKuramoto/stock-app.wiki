@@ -11,3 +11,9 @@ mysql-serverイメージだとエラーになることがあるため、docker-c
 - image: 'mysql/mysql-server:8.0'
 + image: 'mysql'
 ```
+
+### pythonライブラリのインストール
+当アプリで株価取得に必要なpython-pipとpandas_datareaderをコンテナ内にインストールするために実施した手順を以下に記載
+1. DockerFileの作成
+1. python-pipとpandas_datareaderをインストールするコマンドを記述
+1. containerの再作成
